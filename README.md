@@ -9,7 +9,7 @@ based on a **Tsallis-entropy** measure and a **switching threshold with hysteres
 
 ## Citation 
 This project is based on entropy swarm behavior modeling from:
-- Molina, Juan Jose, "Small Unmanned Aircraft Systems Entropy Swarm", UWF, expected 2026.
+- Molina, Juan Jose, "Validation of Entropy-Based Distributed Behaivor Model Using Small UAVS", UWF, expected Spring 2027.
 
 ## Related work
 - Fina, L., Smith, D.S., Carnahan, J., Sevil, H.E., “Entropy-Based Distributed Behavior Modeling for Multi-Agent UAVs”. Drones, 6(7), 164, 2022.
