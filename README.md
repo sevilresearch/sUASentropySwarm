@@ -1,266 +1,231 @@
 
-
 # Validation of Entropy-Based Distributed Behavior Model Using Small UAV
 
 ## Overview
 
-This repository contains the source code, experimental methodology, simulation results, real-world experimental data, and analysis tools developed for the Master's thesis titled **"Validation of Entropy-Based Distributed Behavior Model Using Small UAV"** at the University of West Florida (UWF).
+This repository contains the implementation, experimental methodology, simulation results, real-world experimental data, and analysis tools corresponding to the Master's thesis **"Validation of Entropy-Based Distributed Behavior Model Using Small UAV"** at the University of West Florida (UWF).
 
-This research investigates the application of Tsallis entropy as a decision-making mechanism for multi-agent unmanned aircraft systems (UAS), allowing individual agents to adapt their behavior according to their spatial relationship with neighboring agents and their assigned mission objectives.
+This research investigates the application of Tsallis entropy as a decision-making mechanism for multi-agent unmanned aircraft systems (UAS), allowing individual agents to adapt their behavior according to their spatial relationships with neighboring agents and their assigned mission objectives.
 
-The research encompasses the development, implementation, and validation of an entropy-based distributed behavior model through simulation and real-world experiments using Crazyflie 2.1 nano-UAVs, ROS 2, Crazyswarm2, and the OptiTrack motion capture system.
+The research encompasses numerical simulation, implementation in the AirSim simulation environment, and real-world experimental validation using Crazyflie 2.1 nano-UAVs, ROS 2, Crazyswarm2, and the OptiTrack motion capture system.
 
-The repository also includes introductory Crazyflie flight examples, hardware and software configuration instructions, experimental procedures, collected data, and analysis tools to support reproducibility and future research.
-
+The repository also provides introductory Crazyflie flight examples, system configuration instructions, experimental procedures, collected data, and analysis tools to support reproducibility and future research.
 
 ---
 
 ## Research Objectives
 
-The main objective of this research is to implement and validate an entropy-based distributed behavior model using physical small unmanned aircraft systems.
+The main objective of this thesis is to implement and experimentally validate an entropy-based distributed behavior model using small unmanned aircraft systems.
 
 The specific objectives are:
 
 - Implement an entropy-based decision-making algorithm for multi-agent UAV systems.
-- Evaluate the influence of entropy thresholds and inter-agent distance parameters on swarm behavior.
-- Implement the algorithm in a physical multi-UAV system using ROS 2 and Crazyswarm2.
-- Evaluate individual and collective behavior during mission execution.
+- Evaluate the influence of inter-agent distance parameters and entropy thresholds on swarm behavior.
+- Evaluate the algorithm through numerical simulation.
+- Implement the algorithm in the AirSim simulation environment.
+- Implement the algorithm using physical UAVs through ROS 2 and Crazyswarm2.
+- Evaluate individual and collective swarm behavior under different experimental conditions.
 - Compare simulation and real-world experimental results.
-- Provide a documented and reproducible framework for future research.
+- Provide a documented framework to support reproducibility and future research.
 
 ---
 
-## Repository Organization
+## Theoretical Background
 
-The repository is organized into three main sections, covering introductory flight exercises, simulation, and real-world experimental validation.
+The entropy-based distributed behavior model uses Tsallis entropy to characterize the spatial relationship between individual agents and their neighboring agents.
 
-| Section | Description |
-| --- | --- |
-| [First Flight](first_flight/) | Introductory Crazyflie flight examples using Python, the Flow deck, and OptiTrack in a Windows environment. |
-| [Simulation](simulation/) | Implementation and evaluation of the entropy-based distributed behavior model in a simulated environment. |
-| [Real-World Experiments](real_world/) | ROS 2 implementation, physical experiments, collected data, and experimental results. |
+Unlike a predefined formation control approach, the model allows individual agents to adapt their behavior according to their relative distances, calculated entropy, and assigned mission objectives.
 
-### 1. First Flight
+The algorithm evaluates the spatial configuration of the swarm at each iteration and determines the corresponding behavior of each agent.
 
-The [First Flight](first_flight/) section provides a series of introductory examples designed to familiarize users with the Crazyflie platform before implementing more advanced autonomous and multi-agent systems.
-
-These examples are implemented in Python using the Bitcraze Crazyflie Python library and executed in a Windows environment without ROS 2.
-
-The examples introduce two different positioning approaches:
-
-- Onboard positioning using the Flow deck.
-- External positioning using the OptiTrack motion capture system.
-
-#### Flight Examples
-
-| Example | Description | Positioning System |
-| --- | --- | --- |
-| 1 | Hover | Flow deck |
-| 2 | Waypoint Navigation (x, y, z) | Flow deck |
-| 3 | Two-Drone Square Mission | Flow deck |
-| 4 | Hover | OptiTrack |
-| 5 | Waypoint Navigation (x, y, z) | OptiTrack |
-| 6 | Autonomous Square Mission | OptiTrack |
-
-The examples progressively introduce basic flight control, position estimation, waypoint navigation, and coordinated multi-UAV flight.
-
-Additional information regarding hardware requirements, software installation, and execution instructions is available in the First Flight section.
-
-### 2. Simulation
-
-The [Simulation](simulation/) section contains the simulation implementation of the entropy-based distributed behavior model.
-
-The simulated environment is used to evaluate the algorithm before its implementation on physical UAVs and to investigate the influence of different parameter configurations on individual and collective behavior.
-
-The simulation studies consider:
-
-- Individual agent trajectories.
-- Individual entropy evolution.
-- Inter-agent distances.
-- Behavior transitions.
-- Mission execution.
-- Influence of parameter selection on swarm behavior.
-
-This section contains the simulation source code and associated results.
-
-### 3. Real-World Experiments
-
-The [Real-World Experiments](real_world/) section focuses on the implementation and experimental validation of the entropy-based distributed behavior model using physical UAVs.
-
-The experimental platform consists of three Crazyflie 2.1 nano-UAVs operating within an indoor motion capture environment.
-
-The system integrates:
-
-- Ubuntu and ROS 2 Humble.
-- Crazyswarm2.
-- Crazyflie 2.1 nano-UAVs.
-- Crazyradio communication interface.
-- OptiTrack motion capture system.
-- Python-based entropy swarm controller.
-
-A total of 27 experimental runs were conducted to investigate the influence of three main parameters:
-
-- Minimum inter-agent distance (Dmin).
-- Maximum inter-agent distance (Dmax).
-- Entropy threshold.
-
-The experimental evaluation includes trajectory analysis, entropy evolution, average inter-agent distance, minimum separation, traveled distance, and mission behavior.
-
-This section is organized to provide access to:
-
-- Hardware and software configuration.
-- ROS 2 source code.
-- Experimental methodology.
-- Experimental configurations.
-- Raw experimental data.
-- Analysis scripts.
-- Figures and performance metrics.
+The mathematical formulation and implementation are based on the entropy-based distributed behavior modeling approach described in the Related Work section.
 
 ---
 
-## Entropy-Based Distributed Behavior Model
+## Swarm Behaviors
 
-The implemented algorithm uses Tsallis entropy to evaluate the spatial relationship between individual agents and their neighboring agents.
-
-At each control iteration, the behavior of an agent is determined according to its current spatial configuration, calculated entropy, and mission objectives.
-
-The model considers three main behaviors:
+The entropy-based distributed behavior model considers three main behaviors: repelling, grouping, and mission.
 
 ### Repelling
 
-When the distance between agents becomes smaller than the defined minimum distance, a repelling behavior is activated to increase their separation.
+Repelling behavior increases the separation between agents when their relative distance becomes smaller than the defined minimum inter-agent distance.
+
+This behavior contributes to maintaining spatial separation and reducing the risk of collisions between agents.
 
 ### Grouping
 
-The grouping behavior encourages agents to maintain cohesion by moving toward neighboring agents or their local center of mass.
+Grouping behavior promotes swarm cohesion by directing individual agents toward neighboring agents according to the conditions established by the entropy-based model.
 
 ### Mission
 
-The mission behavior directs individual agents toward their assigned mission objectives or waypoints.
+Mission behavior directs individual agents toward their assigned mission objectives or waypoints.
 
-The interaction between these behaviors allows the swarm to adapt its spatial configuration while progressing toward its mission objectives.
+The interaction between these three behaviors allows the agents to adapt their spatial configuration while progressing toward their respective mission objectives.
 
 ---
 
 ## Main Algorithm Parameters
 
-The behavior of the swarm is influenced by several configurable parameters.
+The behavior of the swarm is influenced by several parameters associated with the entropy calculation, spatial configuration, and motion of the agents.
 
 | Parameter | Symbol | Description |
 | --- | --- | --- |
-| Minimum distance | Dmin | Defines the minimum desired separation between agents. |
-| Maximum distance | Dmax | Defines the upper distance parameter used in the entropy calculation. |
-| Entropy threshold | S_threshold | Determines the transition between grouping and mission behaviors. |
-| Tsallis parameter | q | Defines the entropy formulation. |
-| Maximum velocity | Vmax | Limits the commanded velocity of each agent. |
-| Flight altitude | z | Defines the nominal operating altitude of the UAVs. |
+| Minimum inter-agent distance | Dmin | Defines the distance below which repelling behavior is activated. |
+| Maximum inter-agent distance | Dmax | Defines the upper distance parameter used in the entropy calculation. |
+| Entropy threshold | S_threshold | Defines the threshold used in the selection between grouping and mission behaviors. |
+| Tsallis entropy parameter | q | Defines the entropic index used in the Tsallis entropy formulation. |
+| Maximum velocity | Vmax | Defines the maximum commanded velocity of an agent. |
+| Flight altitude | z | Defines the nominal operating altitude of the UAVs, where applicable. |
 
-Different combinations of these parameters are evaluated to investigate their influence on the performance and behavior of the swarm.
+Different combinations of these parameters are evaluated to investigate their influence on individual and collective swarm behavior.
 
-Specific parameter values and experimental configurations are documented within the corresponding Simulation and Real-World Experiments sections.
+The specific parameter values, initial conditions, and experimental configurations are documented within each corresponding implementation.
 
 ---
 
-## System Architecture
+## Research Framework
 
-The physical implementation integrates the OptiTrack motion capture system, ROS 2, Crazyswarm2, and the entropy-based swarm controller.
+The research evaluates the entropy-based distributed behavior model through three different implementation environments.
 
 ```mermaid
 flowchart TD
-    A[OptiTrack Motion Capture System]
-    B[ROS 2 Position Data]
-    C[Entropy Swarm Controller]
-    D[Distance and Entropy Calculation]
-    E[Behavior Selection]
-    F[Repelling]
-    G[Grouping]
-    H[Mission]
-    I[Crazyswarm2]
-    J[Crazyflie UAVs]
+    A["Entropy-Based Distributed Behavior Model"]
+
+    B["Numerical Simulation"]
+    C["AirSim Simulation"]
+    D["Real-World Experiments"]
+
+    E["Numerical Results"]
+    F["Virtual UAV Results"]
+    G["Physical UAV Results"]
+
+    H["Performance Evaluation and Comparative Analysis"]
 
     A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    E --> G
+    A --> C
+    A --> D
+
+    B --> E
+    C --> F
+    D --> G
+
     E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J -. Position Feedback .-> A
+    F --> H
+    G --> H
 ```
 
-The OptiTrack system provides position measurements for each Crazyflie. These measurements are made available within the ROS 2 environment and used by the entropy swarm controller to calculate inter-agent distances and individual entropy values.
+Each implementation uses the same underlying entropy-based behavior model while operating within a different environment.
 
-Based on these calculations, the controller determines the corresponding behavior and generates motion commands for each agent.
+- **Numerical Simulation:** Evaluates the mathematical behavior of the algorithm under controlled simulation conditions.
+- **AirSim Simulation:** Evaluates the implementation of the algorithm using simulated UAVs within a virtual environment.
+- **Real-World Experiments:** Evaluates the implementation of the algorithm using physical UAVs under laboratory operating conditions.
 
-Crazyswarm2 provides the communication interface between the ROS 2 environment and the Crazyflie UAVs.
+The individual system architectures, software requirements, implementation details, and execution instructions are documented within their respective sections.
 
 ---
 
-## Experimental Evaluation
+## Repository Organization
 
-The performance of the entropy-based distributed behavior model is evaluated through simulation and real-world experiments.
+The repository is organized into three main sections.
 
-The following metrics are considered:
+| Section | Description |
+| --- | --- |
+| [First Flight](first_flight/) | Introductory Crazyflie flight examples and hardware familiarization. |
+| [Simulation](simulation/) | Numerical simulation and AirSim implementation of the entropy-based distributed behavior model. |
+| [Real-World Experiments](real_world/) | Physical implementation, experimental methodology, collected data, and performance evaluation. |
+
+### Repository Structure
+
+```text
+sUASentropySwarm/
+│
+├── first_flight/
+│   ├── flow_deck/
+│   ├── optitrack/
+│   └── README.md
+│
+├── simulation/
+│   ├── numerical_simulation/
+│   ├── airsim/
+│   └── README.md
+│
+├── real_world/
+│   ├── setup/
+│   ├── src/
+│   ├── experiments/
+│   ├── results/
+│   ├── analysis/
+│   └── README.md
+│
+├── README.md
+└── LICENSE
+```
+
+### 1. First Flight
+
+The [First Flight](first_flight/) section provides introductory examples designed to familiarize users with the Crazyflie platform before conducting more advanced autonomous and multi-UAV experiments.
+
+These examples are implemented in Python using the Bitcraze Crazyflie Python library and executed in a Windows environment without ROS 2.
+
+The examples introduce basic flight control, onboard position estimation, external position tracking, waypoint navigation, and coordinated flight using the Flow deck and the OptiTrack motion capture system.
+
+Hardware requirements, software installation, example descriptions, and execution instructions are available in the First Flight section.
+
+### 2. Simulation
+
+The [Simulation](simulation/) section contains the simulation implementations of the entropy-based distributed behavior model.
+
+This section is divided into two environments:
+
+#### Numerical Simulation
+
+The [Numerical Simulation](simulation/numerical_simulation/) evaluates the mathematical behavior of the algorithm using a numerical representation of the agents, their spatial relationships, and their corresponding behaviors.
+
+This implementation provides a reference for investigating the influence of algorithm parameters on individual and collective swarm behavior.
+
+#### AirSim Simulation
+
+The [AirSim Simulation](simulation/airsim/) evaluates the implementation of the entropy-based distributed behavior model using simulated UAVs operating within a virtual environment.
+
+The corresponding system architecture, source code, configuration instructions, and available results are documented within each simulation section.
+
+### 3. Real-World Experiments
+
+The [Real-World Experiments](real_world/) section presents the physical implementation and experimental validation of the entropy-based distributed behavior model using three Crazyflie 2.1 nano-UAVs.
+
+The experimental platform integrates ROS 2 Humble, Crazyswarm2, and the OptiTrack motion capture system.
+
+The experimental evaluation includes 27 real-world experimental runs conducted using different combinations of minimum inter-agent distance, maximum inter-agent distance, and entropy threshold.
+
+This section contains the system architecture, hardware and software configuration instructions, ROS 2 source code, experimental methodology, recorded data, results, and analysis scripts.
+
+---
+
+## Performance Evaluation
+
+The performance of the entropy-based distributed behavior model is evaluated using individual and collective metrics obtained from simulation and real-world experiments.
+
+The principal evaluation metrics include:
 
 | Metric | Description |
 | --- | --- |
-| Agent trajectory | Spatial path followed by each UAV during mission execution. |
-| Individual entropy | Evolution of the entropy associated with each agent over time. |
-| Average inter-agent distance | Average spatial separation between agents. |
-| Minimum inter-agent distance | Minimum recorded separation between agents during an experiment. |
-| Total traveled distance | Total distance traveled by each agent during mission execution. |
-| Mission completion | Evaluation of the ability of the agents to reach their assigned mission objectives. |
-| Behavior transitions | Evolution of repelling, grouping, and mission behaviors during an experiment. |
+| Individual agent trajectory | Spatial path followed by each agent during mission execution. |
+| Individual entropy | Evolution of the calculated entropy of each agent over time. |
+| Average inter-agent distance | Average spatial separation between agents during mission execution. |
+| Minimum inter-agent distance | Minimum recorded separation between agents. |
+| Total traveled distance | Total distance traveled by each agent during an experiment. |
+| Mission completion | Evaluation of the agents' ability to reach their assigned mission objectives. |
+| Behavior transitions | Transitions between repelling, grouping, and mission behaviors. |
 
-The collected data and analysis tools support the evaluation and comparison of the algorithm's performance in simulated and physical environments.
+These metrics are used to investigate the influence of the algorithm parameters and evaluate the performance of the model under different operating conditions.
 
----
-
-## Hardware Requirements
-
-Depending on the selected section, the following hardware may be required:
-
-- Crazyflie 2.1 nano-UAVs.
-- Crazyradio PA or Crazyradio 2.0.
-- Flow deck.
-- OptiTrack motion capture system.
-- Reflective markers and rigid body configurations.
-- Computer running Windows.
-- Computer running Ubuntu.
-
-The Flow deck is used in the introductory onboard positioning examples. The OptiTrack motion capture system provides external position measurements for the corresponding flight examples and real-world experiments.
-
-Detailed hardware requirements are provided in each section.
-
----
-
-## Software Requirements
-
-The software requirements depend on the selected implementation.
-
-| Software | First Flight | Simulation | Real-World Experiments |
-| --- | --- | --- | --- |
-| Windows | Yes | See section | No |
-| Ubuntu 22.04 | No | See section | Yes |
-| Python 3 | Yes | See section | Yes |
-| Crazyflie Python Library (cflib) | Yes | No | Used by the Crazyflie software stack |
-| Crazyflie Client (cfclient) | Recommended | No | Recommended for hardware configuration |
-| OptiTrack Motive | Examples 4–6 | No | Yes |
-| NatNet Python Client | Examples 4–6 | No | No direct dependency in the entropy controller |
-| ROS 2 Humble | No | See section | Yes |
-| Crazyswarm2 | No | See section | Yes |
-
-Installation and execution instructions are provided in the README file of each corresponding section.
+Detailed results, figures, experimental configurations, and analysis procedures are available within the corresponding implementation sections.
 
 ---
 
 ## Getting Started
 
-Clone the repository using:
+Clone the repository using the following command:
 
 ```bash
 git clone https://github.com/sevilresearch/sUASentropySwarm.git
@@ -272,53 +237,45 @@ Navigate to the repository:
 cd sUASentropySwarm
 ```
 
-Select the section according to your objective:
+Select the corresponding section according to your objective:
 
-- If you are new to Crazyflies, start with [First Flight](first_flight/).
-- If you are interested in the entropy-based algorithm and its simulated behavior, navigate to [Simulation](simulation/).
-- If you want to reproduce the physical experiments, navigate to [Real-World Experiments](real_world/).
+- [First Flight](first_flight/): Learn how to operate the Crazyflie platform and perform basic flight exercises.
+- [Numerical Simulation](simulation/numerical_simulation/): Evaluate the mathematical implementation of the entropy-based algorithm.
+- [AirSim Simulation](simulation/airsim/): Explore the implementation of the algorithm in a virtual UAV environment.
+- [Real-World Experiments](real_world/): Configure the physical experimental platform, execute the ROS 2 implementation, or analyze experimental results.
 
-It is recommended to complete the introductory flight examples and verify the hardware configuration before conducting multi-UAV experiments.
-
----
-
-
-## Research Status
-
-This repository documents the development and results of a Master's thesis conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida.
-
-- [x] Crazyflie hardware familiarization.
-- [x] Flight validation using the Flow deck.
-- [x] Flight validation using OptiTrack.
-- [x] ROS 2 and Crazyswarm2 integration.
-- [x] Single-UAV flight validation.
-- [x] Multi-UAV flight validation.
-- [x] Entropy-based swarm algorithm implementation.
-- [x] Simulation experiments.
-- [x] Real-world experimental data collection.
-- [ ] Final comparative analysis of simulation and real-world results.
-- [ ] Final thesis documentation and defense.
-
-
-Expected thesis completion: Spring 2027.
+Users unfamiliar with the Crazyflie platform are encouraged to complete the introductory flight examples before conducting physical multi-UAV experiments.
 
 ---
 
 ## Related Work
 
-This research builds upon the entropy-based distributed behavior modeling approach presented in:
+This research builds upon previous work on entropy-based distributed behavior modeling for multi-agent UAV systems.
 
-Fina, L., Smith, D. S., Carnahan, J., and Sevil, H. E. (2022). "Entropy-Based Distributed Behavior Modeling for Multi-Agent UAVs." *Drones*, 6(7), 164.
-
-https://doi.org/10.3390/drones6070164
-
-Related research repositories:
+The following research repository provides additional information regarding the theoretical foundation and previous implementation of the entropy-based swarm model:
 
 - [EntropySwarm](https://github.com/sevilresearch/EntropySwarm)
-- [vSLAMaero](https://github.com/sevilresearch/vSLAMaero)
+
+Additional references and publications associated with the theoretical development of the model are provided in the thesis.
 
 ---
 
+## Resources and Documentation
+
+The following resources provide additional information regarding the principal hardware and software platforms used in this research:
+
+| Resource | Documentation |
+| --- | --- |
+| Crazyflie platform | [Bitcraze Documentation](https://www.bitcraze.io/documentation/) |
+| Crazyflie introductory tutorial | [Getting Started with Crazyflie 2.x](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/) |
+| Crazyflie Python library | [Crazyflie Python Library](https://github.com/bitcraze/crazyflie-lib-python) |
+| Crazyflie Client | [Crazyflie Client](https://github.com/bitcraze/crazyflie-clients-python) |
+| AirSim | [AirSim Documentation](https://microsoft.github.io/AirSim/) |
+| ROS 2 Humble | [ROS 2 Documentation](https://docs.ros.org/en/humble/) |
+| Crazyswarm2 | [Crazyswarm2 Documentation](https://imrclab.github.io/crazyswarm2/) |
+| OptiTrack | [OptiTrack Documentation](https://docs.optitrack.com/) |
+
+---
 
 ## Thesis Information and Citation
 
@@ -334,36 +291,19 @@ Related research repositories:
 
 **Laboratory:** Intelligent Systems and Robotics Laboratory
 
-**Status:** In progress
+**Research Status:** In progress
 
-This repository serves as the official research repository for the Master's thesis, providing access to its implementation, experimental methodology, collected data, and results.
+This repository serves as the research repository for the Master's thesis, providing access to its implementation, experimental methodology, collected data, and results.
 
 The formal thesis citation will be provided upon completion and publication.
 
 ---
-
-## Resources and Documentation
-
-The following resources provide additional information regarding the hardware and software platforms used in this project:
-
-- [Bitcraze Documentation](https://www.bitcraze.io/documentation/)
-- [Getting Started with Crazyflie 2.x](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/)
-- [Crazyflie Python Library](https://github.com/bitcraze/crazyflie-lib-python)
-- [Crazyflie Client](https://github.com/bitcraze/crazyflie-clients-python)
-- [ROS 2 Humble Documentation](https://docs.ros.org/en/humble/)
-- [Crazyswarm2 Documentation](https://imrclab.github.io/crazyswarm2/)
-- [Crazyswarm2 GitHub Repository](https://github.com/IMRCLab/crazyswarm2)
-- [OptiTrack Documentation](https://docs.optitrack.com/)
-
----
-
 
 ## Acknowledgments
 
 This thesis is conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida under the supervision of Dr. Hakki Erhan Sevil.
 
 The author gratefully acknowledges the guidance and support provided by the thesis advisor, the University of West Florida, and the members of the Intelligent Systems and Robotics Laboratory.
-
 
 ---
 
@@ -372,7 +312,3 @@ The author gratefully acknowledges the guidance and support provided by the thes
 This repository is distributed under the MIT License.
 
 See the [LICENSE](LICENSE) file for additional information.
-
-
-
-
