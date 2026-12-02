@@ -1,15 +1,16 @@
 
+
 # Real-World Experiments
 
 ## Introduction
 
-This section presents the real-world implementation and experimental validation of the entropy-based distributed behavior model developed for the Master's thesis titled **"Validation of Entropy-Based Distributed Behavior Model Using Small UAV"** at the University of West Florida (UWF).
+This section presents the physical implementation and experimental validation of the entropy-based distributed behavior model described in the Master's thesis **"Validation of Entropy-Based Distributed Behavior Model Using Small UAV"** at the University of West Florida (UWF).
 
 The experimental implementation uses three Crazyflie 2.1 nano-UAVs operating within an indoor motion capture environment. The system integrates ROS 2 Humble, Crazyswarm2, and OptiTrack to obtain real-time position measurements and execute the entropy-based swarm algorithm.
 
-The primary objective of these experiments is to evaluate the behavior and performance of the algorithm under physical operating conditions and compare the experimental results with those obtained in simulation.
+The objective of these experiments is to evaluate the performance of the algorithm under physical operating conditions and compare the obtained results with the numerical simulation results.
 
-The experiments investigate how different combinations of inter-agent distance parameters and entropy thresholds influence individual agent behavior, swarm cohesion, spatial separation, and mission execution.
+For the theoretical background, research objectives, and description of the entropy-based behavior model, refer to the [main repository](../README.md).
 
 ---
 
@@ -17,207 +18,168 @@ The experiments investigate how different combinations of inter-agent distance p
 
 | Section | Description |
 | --- | --- |
-| [System Setup](setup/) | Hardware requirements, software installation, and system configuration. |
-| [Source Code](src/) | ROS 2 implementation of the entropy-based distributed behavior algorithm. |
+| [System Setup](setup/) | Hardware, software installation, and system configuration. |
+| [Source Code](src/) | ROS 2 implementation of the entropy swarm controller. |
 | [Experimental Methodology](experiments/) | Experimental procedures, initial conditions, and parameter configurations. |
-| [Experimental Results](results/) | Raw experimental data, figures, and performance metrics. |
-| [Data Analysis](analysis/) | Python scripts used to process experimental data and generate figures. |
+| [Experimental Results](results/) | Recorded experimental data, figures, and performance metrics. |
+| [Data Analysis](analysis/) | Python scripts for data processing and visualization. |
 
 ---
 
 ## Experimental Platform
 
-The experimental platform consists of three Crazyflie 2.1 nano-UAVs operating in an indoor laboratory environment at the University of West Florida.
+The physical experiments were conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida.
 
-The system uses the OptiTrack motion capture system to obtain position measurements for each UAV. These measurements are available within the ROS 2 environment and are used by the entropy swarm controller to evaluate the spatial relationships between agents.
+The experimental platform consists of three Crazyflie 2.1 nano-UAVs equipped with reflective markers for position tracking using the OptiTrack motion capture system.
 
-Crazyswarm2 provides the communication interface between ROS 2 and the Crazyflie UAVs, allowing the controller to execute the motion commands associated with each agent's selected behavior.
+The main hardware and software components are:
 
-### Hardware
+| Component | Description |
+| --- | --- |
+| UAV platform | Crazyflie 2.1 |
+| Number of UAVs | 3 |
+| Position tracking | OptiTrack |
+| Motion capture software | Motive |
+| Communication interface | Crazyradio |
+| Operating system | Ubuntu 22.04 LTS |
+| Robotic framework | ROS 2 Humble |
+| Multi-UAV framework | Crazyswarm2 |
+| Programming language | Python |
 
-- Three Crazyflie 2.1 nano-UAVs.
-- Crazyradio communication interface.
-- OptiTrack motion capture system.
-- Reflective markers for rigid body tracking.
-- Computer for ROS 2 execution.
-- Computer running OptiTrack Motive.
-
-### Software
-
-- Ubuntu 22.04 LTS.
-- ROS 2 Humble.
-- Crazyswarm2.
-- OptiTrack Motive.
-- Crazyflie firmware.
-- Python 3.
-
-Detailed installation and configuration instructions are available in the [System Setup](setup/) section.
+Detailed hardware requirements, software installation, and configuration instructions are available in the [System Setup](setup/) section.
 
 ---
 
 ## System Architecture
 
-The experimental implementation integrates position tracking, entropy calculation, behavior selection, and flight control.
+The physical implementation integrates external position tracking, ROS 2 communication, entropy-based behavior selection, and onboard UAV flight control.
 
 ```mermaid
 flowchart TD
     A[OptiTrack Motion Capture System]
-    B[ROS 2 Position Measurements]
+    B[Motion Capture Interface / ROS 2]
     C[Entropy Swarm Controller]
     D[Inter-Agent Distance Calculation]
     E[Tsallis Entropy Calculation]
     F[Behavior Selection]
-    G[Repelling]
-    H[Grouping]
-    I[Mission]
-    J[Crazyswarm2]
-    K[Crazyflie UAVs]
+    G[Motion Commands]
+    H[External Position Feedback]
+    I[Crazyswarm2]
+    J[Crazyradio]
+    K1[Crazyflie 1]
+    K2[Crazyflie 2]
+    K3[Crazyflie 3]
 
     A --> B
     B --> C
+    B --> H
     C --> D
     D --> E
     E --> F
     F --> G
-    F --> H
-    F --> I
-    G --> J
-    H --> J
+    G --> I
+    H --> I
     I --> J
-    J --> K
-    K -. Position Feedback .-> A
+    J --> K1
+    J --> K2
+    J --> K3
+    K1 -. Position Tracking .-> A
+    K2 -. Position Tracking .-> A
+    K3 -. Position Tracking .-> A
 ```
 
-The entropy swarm controller processes the position measurements of the agents, calculates inter-agent distances and individual entropy values, and determines the corresponding behavior.
+The OptiTrack motion capture system provides position measurements for each UAV. These measurements are available within the ROS 2 environment and are used by the entropy swarm controller to calculate inter-agent distances, individual entropy values, and the corresponding behavior of each agent.
 
-The resulting motion commands are transmitted to the Crazyflie UAVs through Crazyswarm2.
+The selected behavior determines the motion commands transmitted to the UAVs through Crazyswarm2 and Crazyradio.
+
+External position measurements also support the onboard state estimation of the Crazyflie UAVs.
 
 ---
 
-## Swarm Behaviors
+## ROS 2 Implementation
 
-The implemented algorithm considers three main behaviors.
+The entropy-based distributed behavior model is implemented in the `entropy_swarm` ROS 2 package.
 
-### Repelling
+The implementation is responsible for:
 
-Repelling increases the separation between agents when their relative distance becomes smaller than the defined minimum distance.
+- Receiving individual UAV position measurements.
+- Calculating inter-agent distances.
+- Calculating individual Tsallis entropy values.
+- Selecting the corresponding behavior for each agent.
+- Generating motion commands.
+- Executing the assigned mission objectives.
+- Recording experimental data.
 
-### Grouping
-
-Grouping encourages cohesion by directing agents toward neighboring agents according to the entropy-based behavior model.
-
-### Mission
-
-Mission behavior directs each agent toward its assigned mission objective.
-
-During an experiment, individual agents transition between these behaviors according to their spatial configuration and the conditions defined by the algorithm.
+The source code and execution instructions are available in the [Source Code](src/) section.
 
 ---
 
 ## Experimental Methodology
 
-A total of 27 real-world experimental runs were conducted using different combinations of minimum inter-agent distance, maximum inter-agent distance, and entropy threshold.
+A total of 27 experimental runs were conducted using different combinations of minimum inter-agent distance, maximum inter-agent distance, and entropy threshold.
 
-The experiments were designed to investigate the influence of these parameters on the behavior and performance of the swarm under physical operating conditions.
+The experimental configurations were selected to investigate the influence of these parameters on individual and collective swarm behavior.
 
 ### Experimental Parameters
 
-| Parameter | Symbol | Values |
-| --- | --- | --- |
-| Minimum inter-agent distance | Dmin | 0.30, 0.35, 0.40 m |
-| Maximum inter-agent distance | Dmax | 1.00, 1.10, 1.20 m |
-| Entropy threshold | S_threshold | Variable |
-| Tsallis entropy parameter | q | 0.50 |
-| Maximum velocity | Vmax | 0.30 m/s |
-| Nominal flight altitude | z | 0.50 m |
+| Parameter | Values |
+| --- | --- |
+| Number of agents | 3 |
+| Minimum inter-agent distance (Dmin) | 0.30, 0.35, 0.40 m |
+| Maximum inter-agent distance (Dmax) | 1.00, 1.10, 1.20 m |
+| Entropy threshold | Variable |
+| Tsallis entropy parameter (q) | 0.50 |
+| Maximum velocity | 0.30 m/s |
+| Nominal flight altitude | 0.50 m |
 
-The complete parameter combinations, initial conditions, and experimental procedures are documented in the [Experimental Methodology](experiments/) section.
+The complete parameter combinations, initial conditions, workspace configuration, and experimental procedures are available in the [Experimental Methodology](experiments/) section.
 
 ---
 
 ## Experimental Results
 
-The experimental results are organized according to the following categories:
+The experimental results include recorded flight data, graphical representations of individual and collective behavior, and quantitative performance metrics.
 
 | Results | Description |
 | --- | --- |
-| [Raw Data](results/raw_data/) | Position, entropy, and other recorded experimental data. |
-| [Trajectories](results/trajectories/) | XY trajectories of the individual UAVs. |
-| [Entropy](results/entropy/) | Evolution of individual entropy over time. |
-| [Average Distance](results/average_distance/) | Evolution of the average inter-agent distance over time. |
-| [Trajectory Frames](results/trajectory_frames/) | Sequential visualization of agent positions and behavior transitions. |
+| [Raw Data](results/raw_data/) | Recorded experimental data. |
+| [Trajectories](results/trajectories/) | Individual UAV trajectories. |
+| [Entropy](results/entropy/) | Individual entropy evolution over time. |
+| [Average Distance](results/average_distance/) | Average inter-agent distance over time. |
+| [Trajectory Frames](results/trajectory_frames/) | Sequential visualization of agent positions and behaviors. |
 | [Performance Metrics](results/performance_metrics/) | Quantitative evaluation of experimental performance. |
 
-The results are used to evaluate individual and collective swarm behavior and investigate the influence of the selected experimental parameters.
-
----
-
-## Performance Evaluation
-
-The experimental evaluation considers the following metrics:
-
-- Individual agent trajectories.
-- Individual entropy evolution.
-- Average inter-agent distance.
-- Minimum inter-agent separation.
-- Total distance traveled by each agent.
-- Mission completion.
-- Transitions between repelling, grouping, and mission behaviors.
-
-The Python scripts used to process the experimental data and generate the corresponding figures are available in the [Data Analysis](analysis/) section.
+The scripts used to process the experimental data and generate the corresponding figures are available in the [Data Analysis](analysis/) section.
 
 ---
 
 ## Reproducing the Experiments
 
-The recommended procedure for reproducing the experiments is:
+The following sequence is recommended for reproducing the physical experiments:
 
-1. Review the hardware and software requirements.
-2. Configure the OptiTrack motion capture system.
-3. Install and configure ROS 2 and Crazyswarm2.
-4. Verify communication and position tracking for each Crazyflie.
-5. Perform individual UAV flight validation.
-6. Verify coordinated multi-UAV flight.
-7. Install and configure the entropy_swarm ROS 2 package.
-8. Select the corresponding experimental parameters and initial conditions.
-9. Execute the experiment following the documented procedure.
-10. Process and analyze the collected experimental data.
+1. Review the [System Setup](setup/) instructions.
+2. Configure the hardware and software environment.
+3. Verify communication, position tracking, and state estimation.
+4. Complete individual and coordinated flight validation.
+5. Install the [ROS 2 entropy swarm package](src/).
+6. Select the corresponding [experimental configuration](experiments/).
+7. Execute the experiment following the documented procedure.
+8. Process the recorded data using the [analysis scripts](analysis/).
 
-Users unfamiliar with the Crazyflie platform are encouraged to review the [First Flight](../first_flight/) section before proceeding with the real-world experiments.
+Users unfamiliar with the Crazyflie platform should review the [First Flight](../first_flight/) section before conducting physical swarm experiments.
 
 ---
 
 ## Safety Considerations
 
-Physical UAV experiments must be conducted in a controlled environment with sufficient operating space and appropriate supervision.
+All physical experiments must be conducted in a controlled environment with sufficient operating space and appropriate supervision.
 
-Before executing the entropy swarm controller, verify the following:
+Before executing the entropy swarm controller, verify UAV hardware condition, battery levels, radio communication, motion capture tracking, position estimation, initial positions, and flight parameters.
 
-- Crazyflie hardware and battery condition.
-- Radio communication stability.
-- Motion capture tracking quality.
-- Position estimation stability.
-- Correct UAV identification and initial positions.
-- Flight altitude and velocity settings.
-- Availability of an emergency stop procedure.
+An emergency stop procedure must be available throughout the experiment.
 
-Individual flight validation should be completed before conducting multi-UAV experiments.
-
----
-
-## Thesis Information
-
-**Thesis Title:** Validation of Entropy-Based Distributed Behavior Model Using Small UAV
-
-**Author:** Juan José Molina Galeano
-
-**Advisor:** Dr. Hakki Erhan Sevil
-
-**Institution:** University of West Florida
-
-**Laboratory:** Intelligent Systems and Robotics Laboratory
+Individual UAV flight validation must be completed before conducting multi-UAV experiments.
 
 ---
 
 [Return to the main repository](../README.md)
-
