@@ -8,7 +8,7 @@ This section presents the physical implementation and experimental validation of
 
 The experimental implementation uses three Crazyflie 2.1 nano-UAVs operating within an indoor motion capture environment. The system integrates ROS 2 Humble, Crazyswarm2, and OptiTrack to obtain real-time position measurements and execute the entropy-based swarm algorithm.
 
-The objective of these experiments is to evaluate the performance of the algorithm under physical operating conditions and compare the obtained results with the numerical simulation results.
+The objective of these experiments is to evaluate the performance of the algorithm under physical operating conditions and compare the obtained results with the simulation results.
 
 For the theoretical background, research objectives, and description of the entropy-based behavior model, refer to the [main repository](../README.md).
 
