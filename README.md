@@ -1,17 +1,17 @@
 
-# Validation of Entropy-Based Distributed Behaivor Model Using Small UAVS
+
+# Validation of Entropy-Based Distributed Behavior Model Using Small UAV
 
 ## Overview
 
-This repository presents the implementation and experimental validation of an entropy-based distributed behavior model for small unmanned aircraft systems (sUAS), using Crazyflie 2.1 nano-UAVs.
+This repository contains the source code, experimental methodology, simulation results, real-world experimental data, and analysis tools developed for the Master's thesis titled **"Validation of Entropy-Based Distributed Behavior Model Using Small UAV"** at the University of West Florida (UWF).
 
-The research investigates the application of Tsallis entropy as a decision-making mechanism for multi-agent systems, allowing individual agents to adapt their behavior according to their spatial relationship with neighboring agents and their assigned mission objectives.
+This research investigates the application of Tsallis entropy as a decision-making mechanism for multi-agent unmanned aircraft systems (UAS), allowing individual agents to adapt their behavior according to their spatial relationship with neighboring agents and their assigned mission objectives.
 
-The project covers the development of the algorithm, its evaluation in simulation, and its implementation in a physical multi-UAV system using ROS 2, Crazyswarm2, and the OptiTrack motion capture system.
+The research encompasses the development, implementation, and validation of an entropy-based distributed behavior model through simulation and real-world experiments using Crazyflie 2.1 nano-UAVs, ROS 2, Crazyswarm2, and the OptiTrack motion capture system.
 
-The repository also includes introductory Crazyflie flight examples, hardware and software configuration instructions, experimental data, and tools for results analysis.
+The repository also includes introductory Crazyflie flight examples, hardware and software configuration instructions, experimental procedures, collected data, and analysis tools to support reproducibility and future research.
 
-This work is part of a Master's thesis conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida (UWF).
 
 ---
 
@@ -282,9 +282,10 @@ It is recommended to complete the introductory flight examples and verify the ha
 
 ---
 
-## Project Status
 
-This repository is being developed as part of an ongoing Master's thesis at the University of West Florida.
+## Research Status
+
+This repository documents the development and results of a Master's thesis conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida.
 
 - [x] Crazyflie hardware familiarization.
 - [x] Flight validation using the Flow deck.
@@ -293,9 +294,11 @@ This repository is being developed as part of an ongoing Master's thesis at the 
 - [x] Single-UAV flight validation.
 - [x] Multi-UAV flight validation.
 - [x] Entropy-based swarm algorithm implementation.
+- [x] Simulation experiments.
 - [x] Real-world experimental data collection.
-- [ ] Final simulation and real-world comparative analysis.
-- [ ] Final thesis documentation.
+- [ ] Final comparative analysis of simulation and real-world results.
+- [ ] Final thesis documentation and defense.
+
 
 Expected thesis completion: Spring 2027.
 
@@ -316,13 +319,26 @@ Related research repositories:
 
 ---
 
-## Citation
 
-This repository accompanies the following Master's thesis:
+## Thesis Information and Citation
 
-Molina Galeano, J. J. (2027). *Validation of Entropy-Based Distributed Behavior Model Using Small UAVs*. Master's thesis in progress, University of West Florida. Expected Spring 2027.
+**Thesis Title:** Validation of Entropy-Based Distributed Behavior Model Using Small UAV
 
-The citation will be updated following the completion and publication of the thesis.
+**Author:** Juan José Molina Galeano
+
+**Advisor:** Dr. Hakki Erhan Sevil
+
+**Degree:** Master of Engineering in Intelligent Systems and Robotics
+
+**Institution:** University of West Florida (UWF)
+
+**Laboratory:** Intelligent Systems and Robotics Laboratory
+
+**Status:** In progress
+
+This repository serves as the official research repository for the Master's thesis, providing access to its implementation, experimental methodology, collected data, and results.
+
+The formal thesis citation will be provided upon completion and publication.
 
 ---
 
@@ -341,11 +357,13 @@ The following resources provide additional information regarding the hardware an
 
 ---
 
+
 ## Acknowledgments
 
-This research is conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida under the supervision of Dr. Hakki Erhan Sevil.
+This thesis is conducted at the Intelligent Systems and Robotics Laboratory at the University of West Florida under the supervision of Dr. Hakki Erhan Sevil.
 
-The support provided by the laboratory, the University of West Florida, and the researchers contributing to the development of the entropy-based distributed behavior model is gratefully acknowledged.
+The author gratefully acknowledges the guidance and support provided by the thesis advisor, the University of West Florida, and the members of the Intelligent Systems and Robotics Laboratory.
+
 
 ---
 
