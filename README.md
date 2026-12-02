@@ -1,5 +1,5 @@
 
-# Small Unmanned Aircraft Systems Entropy Swarm
+# Validation of Entropy-Based Distributed Behaivor Model Using Small UAVS
 
 ## Overview
 
